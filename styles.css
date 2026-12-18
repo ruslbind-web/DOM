@@ -1,0 +1,483 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-alt: #eef1f7;
+  --text: #1c2434;
+  --muted: #5d6a82;
+  --border: #d9e0ec;
+  --primary: #3b66f5;
+  --primary-hover: #2f55d4;
+  --danger: #d93025;
+  --success: #188038;
+  --selected-bg: #dbe6ff;
+  --shadow: 0 6px 20px rgba(24, 39, 75, 0.06);
+}
+
+.page.dark-theme {
+  --bg: #111622;
+  --surface: #1b2233;
+  --surface-alt: #252e42;
+  --text: #eef2ff;
+  --muted: #9aa7c2;
+  --border: #313d57;
+  --primary: #668aff;
+  --primary-hover: #82a0ff;
+  --danger: #ff6b6b;
+  --success: #4ade80;
+  --selected-bg: #2a3b66;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px 16px 48px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.header,
+.nav,
+.grid {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+}
+
+.subtitle,
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.nav a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.task-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  filter: brightness(0.96);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.82rem;
+}
+
+.status-line {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* Задача 2 */
+.counter {
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+
+.counter.is-over {
+  color: var(--danger);
+}
+
+/* Задача 3 */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--surface-alt);
+  border-radius: 8px;
+}
+
+/* Задача 4 */
+.search-input {
+  max-width: 340px;
+  margin-bottom: 14px;
+}
+
+.fruit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fruit-card {
+  padding: 18px 12px;
+  text-align: center;
+  font-weight: 600;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Задача 5 */
+.gallery {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  display: block;
+}
+
+.thumb.active {
+  border-color: var(--primary);
+}
+
+.preview-box {
+  margin: 0;
+  padding: 10px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.preview-box img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.preview-box figcaption {
+  margin-top: 8px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Задача 6 */
+.error-text {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+  min-height: 1.1em;
+}
+
+.success-text {
+  margin: 10px 0 0;
+  font-weight: 600;
+  color: var(--success);
+  min-height: 1.2em;
+}
+
+/* Задача 7 */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 0;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.faq-answer {
+  padding: 12px 14px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+/* Задача 8 */
+.timer-display {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding: 14px;
+  text-align: center;
+  background: var(--surface-alt);
+  border-radius: 10px;
+}
+
+/* Задача 9 */
+.selectable-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.selectable-item {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.selectable-item.selected {
+  background: var(--selected-bg);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+/* Задача 10 */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.price {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.in-cart-badge {
+  font-size: 0.8rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.cart-box {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-box h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.cart-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cart-total {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 780px) {
+  .grid,
+  .gallery,
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2 {
+    grid-column: span 1;
+  }
+
+  .fruit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

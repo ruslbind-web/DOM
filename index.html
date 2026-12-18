@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 задач по базовому DOM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page" id="page">
+    <header class="header">
+      <div>
+        <h1>10 задач по базовому DOM</h1>
+        <p class="subtitle">Практика: поиск элементов, текст, классы, атрибуты, узлы, события и таймеры.</p>
+      </div>
+      <!-- Задача 1 -->
+      <button type="button" class="btn btn-primary" id="theme-toggle">Сменить тему</button>
+    </header>
+
+    <nav class="nav" aria-label="Навигация по задачам">
+      <a href="#task-1">1. Тема</a>
+      <a href="#task-2">2. Счётчик</a>
+      <a href="#task-3">3. Список дел</a>
+      <a href="#task-4">4. Поиск</a>
+      <a href="#task-5">5. Галерея</a>
+      <a href="#task-6">6. Форма</a>
+      <a href="#task-7">7. Аккордеон</a>
+      <a href="#task-8">8. Таймер</a>
+      <a href="#task-9">9. Выделение</a>
+      <a href="#task-10">10. Корзина</a>
+    </nav>
+
+    <main class="grid">
+      <!-- Задача 1 -->
+      <section class="task-card" id="task-1">
+        <h2>Задача 1. Переключатель темы</h2>
+        <p class="hint">Кнопка в шапке страницы переключает CSS-класс <code>dark-theme</code> на контейнере <code>#page</code>.</p>
+        <p class="status-line">Текущая тема: <strong id="theme-status">светлая</strong></p>
+      </section>
+
+      <!-- Задача 2 -->
+      <section class="task-card" id="task-2">
+        <h2>Задача 2. Счётчик символов</h2>
+        <label class="field-label" for="char-input">Введите текст (лимит — 100 символов):</label>
+        <input
+          type="text"
+          id="char-input"
+          class="input"
+          placeholder="Начните вводить текст..."
+        />
+        <p class="counter" id="char-counter">Введено: 0 / 100</p>
+      </section>
+
+      <!-- Задача 3 -->
+      <section class="task-card" id="task-3">
+        <h2>Задача 3. Список дел</h2>
+        <div class="row">
+          <input
+            type="text"
+            id="todo-input"
+            class="input"
+            placeholder="Новая задача..."
+          />
+          <button type="button" class="btn btn-primary" id="todo-add">Добавить</button>
+        </div>
+        <ul class="todo-list" id="todo-list"></ul>
+      </section>
+
+      <!-- Задача 4 -->
+      <section class="task-card span-2" id="task-4">
+        <h2>Задача 4. Фильтр карточек по поиску</h2>
+        <input
+          type="search"
+          id="fruit-search"
+          class="input search-input"
+          placeholder="Поиск фруктов..."
+        />
+        <div class="fruit-grid" id="fruit-grid">
+          <div class="fruit-card">Яблоко</div>
+          <div class="fruit-card">Банан</div>
+          <div class="fruit-card">Апельсин</div>
+          <div class="fruit-card">Груша</div>
+          <div class="fruit-card">Киви</div>
+          <div class="fruit-card">Манго</div>
+        </div>
+      </section>
+
+      <!-- Задача 5 -->
+      <section class="task-card span-2" id="task-5">
+        <h2>Задача 5. Галерея с увеличением</h2>
+        <div class="gallery">
+          <div class="thumbs" id="gallery-thumbs">
+            <img class="thumb active" data-title="Закат над морем" alt="Закат над морем" />
+            <img class="thumb" data-title="Горное озеро" alt="Горное озеро" />
+            <img class="thumb" data-title="Лесная тропа" alt="Лесная тропа" />
+            <img class="thumb" data-title="Северное сияние" alt="Северное сияние" />
+          </div>
+          <figure class="preview-box">
+            <img id="gallery-preview" alt="Выбранное изображение" />
+            <figcaption id="gallery-caption">Закат над морем</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Задача 6 -->
+      <section class="task-card" id="task-6">
+        <h2>Задача 6. Форма с валидацией</h2>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="form-name">Имя</label>
+            <input type="text" id="form-name" class="input" placeholder="Например, Анна" />
+            <p class="error-text" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="form-email">Email</label>
+            <input type="email" id="form-email" class="input" placeholder="name@example.com" />
+            <p class="error-text" id="email-error"></p>
+          </div>
+          <button type="submit" class="btn btn-primary">Отправить</button>
+          <p class="success-text" id="form-success"></p>
+        </form>
+      </section>
+
+      <!-- Задача 7 -->
+      <section class="task-card" id="task-7">
+        <h2>Задача 7. Аккордеон (FAQ)</h2>
+        <div class="accordion" id="faq">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Что такое DOM?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              DOM (Document Object Model) — это представление HTML-документа в виде дерева объектов, с которым можно работать из JavaScript.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Зачем нужен preventDefault()?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              Он отменяет стандартное действие браузера — например, перезагрузку страницы при отправке формы.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>В чём плюс делегирования событий?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              Один обработчик на родителе работает и для существующих, и для новых элементов, добавленных позже.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Задача 8 -->
+      <section class="task-card" id="task-8">
+        <h2>Задача 8. Таймер обратного отсчёта</h2>
+        <div class="timer-display" id="timer-display">10</div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="timer-start">Старт</button>
+          <button type="button" class="btn" id="timer-stop">Стоп</button>
+        </div>
+      </section>
+
+      <!-- Задача 9 -->
+      <section class="task-card" id="task-9">
+        <h2>Задача 9. Список с выделением</h2>
+        <ul class="selectable-list" id="selectable-list">
+          <li class="selectable-item">Понедельник</li>
+          <li class="selectable-item">Вторник</li>
+          <li class="selectable-item">Среда</li>
+          <li class="selectable-item">Четверг</li>
+          <li class="selectable-item">Пятница</li>
+        </ul>
+        <p class="status-line">Выбрано: <strong id="selected-output">—</strong></p>
+      </section>
+
+      <!-- Задача 10 -->
+      <section class="task-card span-2" id="task-10">
+        <h2>Задача 10. Мини-корзина</h2>
+        <div class="shop-layout">
+          <div class="products" id="products">
+            <div class="product-card" data-id="1" data-name="Беспроводная мышь" data-price="1500">
+              <div>
+                <strong>Беспроводная мышь</strong>
+                <div class="price">1 500 ₽</div>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary add-to-cart">В корзину</button>
+                <span class="in-cart-badge" hidden>Уже в корзине</span>
+              </div>
+            </div>
+            <div class="product-card" data-id="2" data-name="Механическая клавиатура" data-price="4200">
+              <div>
+                <strong>Механическая клавиатура</strong>
+                <div class="price">4 200 ₽</div>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary add-to-cart">В корзину</button>
+                <span class="in-cart-badge" hidden>Уже в корзине</span>
+              </div>
+            </div>
+            <div class="product-card" data-id="3" data-name="Наушники" data-price="2800">
+              <div>
+                <strong>Наушники</strong>
+                <div class="price">2 800 ₽</div>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary add-to-cart">В корзину</button>
+                <span class="in-cart-badge" hidden>Уже в корзине</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-box">
+            <h3>Корзина</h3>
+            <ul class="cart-list" id="cart-list"></ul>
+            <p class="cart-empty" id="cart-empty">Корзина пока пуста.</p>
+            <div class="cart-total">Итого: <strong id="cart-total">0 ₽</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
